@@ -11,6 +11,12 @@ export const Util = {
 
   numero: (v) => Number(v || 0).toLocaleString("es-HN"),
 
+  vacio: (titulo, ayuda = "") => `
+    <div class="empty">
+      <strong>${titulo}</strong>
+      ${ayuda ? `<small>${ayuda}</small>` : ""}
+    </div>`,
+
   fechaISO(d) {
     const mes = String(d.getMonth() + 1).padStart(2, "0");
     const dia = String(d.getDate()).padStart(2, "0");
@@ -61,6 +67,7 @@ export const Util = {
     const aviso = document.createElement("div");
     aviso.className = "toast" + (tipo === "error" ? " toast-error" : "");
     aviso.textContent = mensaje;
+    aviso.setAttribute("role", tipo === "error" ? "alert" : "status");
     document.body.appendChild(aviso);
     setTimeout(() => aviso.remove(), 2800);
   },
@@ -69,8 +76,8 @@ export const Util = {
     const capa = document.createElement("div");
     capa.className = "overlay";
     capa.innerHTML = `
-      <div class="modal" role="dialog" aria-modal="true">
-        <header><h3>${Util.esc(titulo)}</h3><button type="button" class="icon-btn" data-cerrar aria-label="Cerrar">×</button></header>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+        <header><h3 id="modal-titulo">${Util.esc(titulo)}</h3><button type="button" class="icon-btn" data-cerrar aria-label="Cerrar">×</button></header>
         <form>
           ${cuerpo}
           <div class="modal-actions">
@@ -80,7 +87,14 @@ export const Util = {
         </form>
       </div>`;
 
-    const cerrar = () => capa.remove();
+    const previo = document.activeElement;
+    const alEscape = (e) => { if (e.key === "Escape") cerrar(); };
+    const cerrar = () => {
+      document.removeEventListener("keydown", alEscape);
+      capa.remove();
+      previo?.focus?.();
+    };
+    document.addEventListener("keydown", alEscape);
     capa.querySelectorAll("[data-cerrar]").forEach((b) => (b.onclick = cerrar));
     capa.addEventListener("click", (e) => e.target === capa && cerrar());
 

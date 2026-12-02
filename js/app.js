@@ -27,7 +27,7 @@ let logueado = false;
 
 const pintarMenu = (activo) => {
   menu.innerHTML = MODULOS.map((m) =>
-    `<a href="#/${m.id}" class="${m.id === activo ? "active" : ""}">${m.nombre}</a>`
+    `<a href="#/${m.id}" class="${m.id === activo ? "active" : ""}" ${m.id === activo ? 'aria-current="page"' : ""}>${m.nombre}</a>`
   ).join("");
 };
 
@@ -50,6 +50,7 @@ const enrutar = async () => {
 
   try {
     await actual.modulo.montar(main);
+    main.focus({ preventScroll: true });
   } catch (err) {
     main.innerHTML = `<section class="panel"><h3>No se pudo cargar esta sección</h3><p class="muted">${Util.esc(err.message)}</p></section>`;
   }

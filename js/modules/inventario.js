@@ -45,7 +45,7 @@ async function montar(el) {
               <td data-label="Estado"><span class="badge ${bajo ? "badge-warn" : "badge-ok"}">${bajo ? "Stock bajo" : "Normal"}</span></td>
               <td data-label="Movimiento">
                 <div class="inline">
-                  <input type="number" min="1" value="1" class="input-sm" id="m-${p.id}">
+                  <input type="number" min="1" value="1" class="input-sm" id="m-${p.id}" aria-label="Cantidad de ${Util.esc(p.nombre)}">
                   <button class="btn btn-sm" data-mov="${p.id}" data-signo="1">+ Entrada</button>
                   <button class="btn btn-sm" data-mov="${p.id}" data-signo="-1">− Salida</button>
                 </div>
@@ -58,7 +58,7 @@ async function montar(el) {
               </td>
             </tr>`;
         }).join("")
-      : `<tr><td colspan="7" class="muted">Sin resultados</td></tr>`;
+      : `<tr><td colspan="7">${Util.vacio("Sin resultados", "Prueba con otro nombre.")}</td></tr>`;
   };
 
   const formulario = (p = {}) => `

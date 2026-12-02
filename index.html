@@ -6,21 +6,23 @@
   <title>Sistema POS</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧾</text></svg>">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/accesibilidad.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
 </head>
 <body>
+  <a href="#app" class="skip-link">Saltar al contenido</a>
   <header class="top">
     <a href="#/dashboard" class="brand">
       <span class="brand-mark">POS</span>
       <span id="nombre-negocio">Sistema de Ventas</span>
     </a>
-    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
-    <nav class="menu" id="menu"></nav>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">☰</button>
+    <nav class="menu" id="menu" aria-label="Módulos principales"></nav>
     <button class="btn btn-sm" id="salir" hidden>Salir</button>
   </header>
 
   <div class="container">
-    <main id="app"><p class="muted">Cargando…</p></main>
+    <main id="app" tabindex="-1"><p class="muted">Cargando…</p></main>
   </div>
 
   <footer class="footer">Sistema POS</footer>
